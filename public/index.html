@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>玻璃工坊 · 配片板</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>玻璃工坊 · 配片板</h1>
+  <div id="meta">
+    柜 <b>样柜-96</b> · 版本 <b id="ver">-</b> · 窗口 <b id="tbl"></b> · 配法 <b id="mode">-</b>
+    <span id="perm" class="ok">许可…</span>
+  </div>
+  <button id="leave" title="清空本窗口的柜快照与缓存">离柜</button>
+</header>
+<main>
+  <section class="card">
+    <h2>窗格下单</h2>
+    <label>净宽(mm) <input id="w" type="number" min="2" step="1" value="1001"></label>
+    <button id="rec">推荐片对</button>
+    <div id="recOut" class="rec">接缝固定占 1mm，推荐给出两枚原号。</div>
+    <button id="order" disabled>签发领料单</button>
+    <div id="ordOut"></div>
+  </section>
+
+  <section class="card">
+    <h2>本桌旧单 <span class="hint">重送原号只回当时结果</span></h2>
+    <ul id="history"></ul>
+  </section>
+
+  <section class="card">
+    <h2>改片 <span class="hint">换宽 / 裂片 / 出入库，改动单号幂等</span></h2>
+    <label>片号 <input id="pid" type="number" min="1" max="96" step="1"></label>
+    <label>新宽 <input id="pw" type="number" min="1" step="1" placeholder="留空不改"></label>
+    <label><input id="pc" type="checkbox"> 裂开</label>
+    <label><input id="pt" type="checkbox"> 出库</label>
+    <button id="piece">提交改动</button>
+    <div id="pieceOut"></div>
+  </section>
+
+  <section class="card">
+    <h2>配片册 <span class="hint">册上没有的净宽即无合格片对</span></h2>
+    <button id="cat">刷新配片册</button>
+    <button id="modeBtn">切换配法</button>
+    <div id="catOut"></div>
+  </section>
+
+  <section class="card wide">
+    <h2>样柜（96 片）<span class="hint">划线＝裂片 · 灰＝已出库</span></h2>
+    <div id="grid" class="grid"></div>
+  </section>
+</main>
+<script src="/matcher.js"></script>
+<script src="/board.js"></script>
+<script src="/boardio.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

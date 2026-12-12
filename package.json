@@ -1,0 +1,14 @@
+{
+  "name": "glass-pane-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "玻璃工坊 · 浏览器配片板：样柜九十六片，两桌领料，接缝一毫米",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --expose-gc test/acceptance.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
